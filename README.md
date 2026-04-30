@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+<div align="center">
+  
+  # 🪄 MagicBG
+  **Professional Client-Side Background Removal Web App**
+  
+  <p align="center">
+    <a href="#features">Features</a> •
+    <a href="#tech-stack">Tech Stack</a> •
+    <a href="#how-it-works">How it Works</a> •
+    <a href="#installation">Installation</a>
+  </p>
+  
+  <sub>Built with ❤️ by **Ilham Rigan**</sub>
+</div>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+---
 
-Currently, two official plugins are available:
+## 🚀 Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**MagicBG** is a state-of-the-art, privacy-first web application that allows users to instantly remove the background from any image. 
 
-## React Compiler
+Unlike traditional background removal tools that upload your personal photos to a remote server, **MagicBG runs entirely in your browser**. By leveraging the power of WebAssembly (WASM) and on-device Machine Learning, your images never leave your device. 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Zero server costs. Unlimited usage. 100% Privacy.**
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **🛡️ Privacy First**: 100% client-side processing. Your images are processed locally in your browser.
+- **⚡ Blazing Fast**: Powered by WebAssembly and optimized ML models for near-instant results.
+- **🎨 Premium UI/UX**: Designed with a sleek, modern, glassmorphism-inspired interface and micro-animations.
+- **🎚️ Interactive Comparison**: Built-in draggable Before/After slider to easily compare results.
+- **💾 HD Download**: Save your transparent PNGs in full resolution with a single click.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠️ Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Framework**: [React 19](https://react.dev/) + [Vite](https://vitejs.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **ML Engine**: [@imgly/background-removal](https://img.ly/showcases/cesdk/web/background-removal/web) (Running via ONNX Runtime Web)
+- **Styling**: Vanilla CSS (Custom Design System, Glassmorphism, CSS Variables)
+- **Icons**: [Lucide React](https://lucide.dev/)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🧠 How it Works
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. User drops an image into the browser.
+2. The `@imgly/background-removal` library initializes the Machine Learning model via WebAssembly.
+3. The AI segments the foreground from the background right inside the browser's memory.
+4. An alpha mask is applied, rendering the background completely transparent.
+5. The processed image is displayed via a Blob URL, ready to be downloaded.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 📦 Installation & Local Setup
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Want to run this project locally? Follow these simple steps:
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/IlhamRichie/Remove-BG.git
+   cd Remove-BG
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open in Browser**
+   Navigate to `http://localhost:5173` to see the magic happen!
+
+---
+
+<div align="center">
+  <p>Created by <b>Ilham Rigan</b></p>
+</div>
